@@ -1,0 +1,67 @@
+/* src/app/features/transaction/transaction-list/transaction-list.component.css */
+
+.list-container {
+  margin-top: 20px;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.transaction-table th,
+.transaction-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.transaction-table th {
+  background-color: #f2f2f2;
+}
+
+/* Colore a linha inteira, mas podemos ser mais sutis */
+/* tr.receita { border-left: 4px solid #28a745; }
+tr.despesa { border-left: 4px solid #dc3545; } */
+
+.amount {
+  font-weight: bold;
+}
+
+/* Colore apenas o valor (RF006) */
+tr.receita .amount {
+  color: #28a745; /* Verde */
+}
+
+tr.despesa .amount {
+  color: #dc3545; /* Vermelho */
+}
+
+
+.actions button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: #6c757d;
+  background-color: #f9f9f9;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+}

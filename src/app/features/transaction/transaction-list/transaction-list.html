@@ -1,0 +1,35 @@
+<div class="list-container">
+  <h3>Histórico de Transações</h3>
+  <div *ngIf="sortedTransactions().length > 0; else noTransactions">
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Valor</th>
+          <th>Categoria</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of sortedTransactions()" [ngClass]="transaction.type">
+          <td>{{ transaction.description }}</td>
+          <td class="amount">
+            {{ transaction.type === 'receita' ? '+' : '-' }}
+            {{ transaction.amount | currency:'BRL' }}
+          </td>
+          <td>{{ transaction.category || 'N/A' }}</td>
+          <td>{{ transaction.date | date:'dd/MM/yyyy' }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="onEdit(transaction.id)">Editar</button>
+            <button class="btn-delete" (click)="onDelete(transaction.id, transaction.description)">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noTransactions>
+    <p class="empty-state">Nenhum lançamento encontrado. Comece adicionando uma nova despesa ou receita!</p>
+  </ng-template>
+</div>

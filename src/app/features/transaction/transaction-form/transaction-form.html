@@ -1,0 +1,58 @@
+<div class="form-container">
+  <h3>{{ isEditMode ? 'Editar Lançamento' : 'Novo Lançamento' }}</h3>
+
+  <div class="type-selector" *ngIf="!isEditMode">
+    <button
+      [class.active]="transactionType === 'despesa'"
+      (click)="setTransactionType('despesa')">
+      Despesa
+    </button>
+    <button
+      [class.active]="transactionType === 'receita'"
+      (click)="setTransactionType('receita')">
+      Receita
+    </button>
+  </div>
+
+  <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="description">Descrição</label>
+      <input type="text" id="description" formControlName="description" placeholder="Ex: Conta de Luz">
+      <div *ngIf="transactionForm.get('description')?.touched && transactionForm.get('description')?.invalid" class="error">
+        Descrição é obrigatória.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Valor</label>
+      <input type="number" id="amount" formControlName="amount" placeholder="0.00">
+       <div *ngIf="transactionForm.get('amount')?.touched && transactionForm.get('amount')?.invalid" class="error">
+        Valor é obrigatório e deve ser positivo.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Data</label>
+      <input type="date" id="date" formControlName="date">
+       <div *ngIf="transactionForm.get('date')?.touched && transactionForm.get('date')?.invalid" class="error">
+        Data é obrigatória.
+      </div>
+    </div>
+
+    <div class="form-group" *ngIf="transactionType === 'despesa'">
+      <label for="category">Categoria</label>
+      <select id="category" formControlName="category">
+        <option value="" disabled>Selecione uma categoria</option>
+        <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+      </select>
+       <div *ngIf="transactionForm.get('category')?.touched && transactionForm.get('category')?.invalid" class="error">
+        Categoria é obrigatória para despesas.
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="resetAndClose()">Cancelar</button>
+      <button type="submit" class="btn-primary" [disabled]="transactionForm.invalid">Salvar</button>
+    </div>
+  </form>
+</div>

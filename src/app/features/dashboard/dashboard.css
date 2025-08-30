@@ -1,0 +1,49 @@
+/* src/app/features/dashboard/dashboard.component.css */
+
+.dashboard-container {
+  margin-bottom: 20px;
+}
+
+.summary-cards {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap; /* Para telas menores */
+}
+
+.card {
+  flex: 1;
+  min-width: 200px;
+  padding: 20px;
+  border-radius: 8px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+.card-receita {
+  background-color: #28a745;
+}
+
+.card-despesa {
+  background-color: #dc3545;
+}
+
+.card-saldo.positivo {
+  background-color: #007bff;
+}
+
+.card-saldo.negativo {
+  background-color: #d32f2f; /* Um vermelho mais escuro para o saldo */
+}
